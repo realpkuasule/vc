@@ -1,72 +1,13 @@
-# vc — Simple Version Control Helper
+<h1>vc 版本保存工具</h1>
+<p>每次保存都会产生一份带标签的提交。标签可以帮助你找到某次修改前的状态。</p>
 
-A minimal git wrapper that brings **save / rollback** workflow to any project with a single command.
+<h2>查看已有快照</h2>
+<ol>
+  <li>运行 <code>./vc list</code>。</li>
+  <li>找到目标标签。</li>
+  <li>运行 <code>./vc show 标签名</code> 核对内容。</li>
+</ol>
 
-## Install into any project
+<p>保存命令会收集当前改动。先排除敏感文件。恢复版本前请保留尚未提交的工作。</p>
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/realpkuasule/vc/main/install.sh | bash
-./vc init
-```
-
-That's it. Two files are added to your project:
-```
-your-project/
-├── vc                  # shortcut (commit this)
-└── scripts/
-    └── vc.sh           # main script (commit this)
-```
-
-## Commands
-
-| Command | Description |
-|---------|-------------|
-| `./vc init` | Init git repo + `.gitignore` + first commit |
-| `./vc save "message"` | Commit everything and tag the snapshot |
-| `./vc list` | List all saved snapshots |
-| `./vc show <tag>` | Show details of a snapshot |
-| `./vc rollback <tag>` | Reset to a snapshot (auto backup branch) |
-| `./vc diff <tag1> <tag2>` | Compare two snapshots |
-| `./vc log` | Recent commit graph |
-| `./vc status` | Working tree status |
-| `./vc backup` | Export HEAD to `backup/<timestamp>.tar.gz` |
-
-## Typical workflow
-
-```bash
-# Start
-./vc init
-
-# Work, then save a snapshot
-./vc save "add streaming support"
-
-# See all snapshots
-./vc list
-
-# Something broke? Roll back
-./vc rollback v20260311-085545
-
-# Compare versions
-./vc diff v20260310-150000 v20260311-085545
-```
-
-## Rollback is safe
-
-Before resetting, `rollback` automatically creates a backup branch so you can always undo the undo:
-
-```
-⚠  This will discard all uncommitted changes.
-   Target: v20260310-150000
-Confirm? (yes/no): yes
-  Current state saved to branch: backup-20260311-090123
-✓ Rolled back to v20260310-150000
-  To undo: git checkout backup-20260311-090123
-```
-
-## Requirements
-
-- `bash`
-- `git`
-- `curl` (only for the one-line installer)
-
-Works on macOS, Linux, and WSL.
+<p><a href="vc.sh">主要命令</a> · <a href="install.sh">安装脚本</a> · <a href="https://github.com/realpkuasule/vc/blob/fd3243616d2ee31beea50f904a7994e6791514b5/README.md">原版说明（含更多细节）</a></p>
